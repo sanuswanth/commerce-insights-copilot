@@ -1,0 +1,9 @@
+[project]
+name = "commerce-insights-copilot"
+version = "0.1.0"
+description = "Local commerce analytics copilot with synthetic sales data, forecasting, and AI-style small-business insights."
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

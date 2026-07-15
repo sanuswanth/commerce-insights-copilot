@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commerce Insights Copilot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">ci</div>
+        <div class="brand-text">
+          <span class="brand-title">Commerce Insights</span>
+          <span class="brand-sub">Small Business Sales Copilot</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="env-pill">Local</span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <h1>Predicted Top Sales by Category</h1>
+        <p>
+          Tenant-focused insights for top products, category performance, forecast, and AI
+          explainability.
+        </p>
+      </section>
+
+      <section class="panel filters">
+        <div class="filter-row">
+          <div class="control-group">
+            <label for="tenantSelect">Tenant</label>
+            <select id="tenantSelect"></select>
+          </div>
+          <div class="control-group">
+            <label for="categorySelect">Category</label>
+            <select id="categorySelect"></select>
+          </div>
+          <div class="control-group timeframe-wrap">
+            <label>Time Window</label>
+            <div class="segmented" id="timeframeTabs">
+              <button type="button" data-timeframe="week">Week</button>
+              <button type="button" data-timeframe="month" class="is-active">Month</button>
+              <button type="button" data-timeframe="year">Year</button>
+              <button type="button" data-timeframe="custom">Custom</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-row" id="customDateRow">
+          <div class="control-group">
+            <label for="startDateInput">Start Date</label>
+            <input type="date" id="startDateInput" />
+          </div>
+          <div class="control-group">
+            <label for="endDateInput">End Date</label>
+            <input type="date" id="endDateInput" />
+          </div>
+        </div>
+
+        <div class="filter-row compact">
+          <div class="control-group switch-group">
+            <label for="forecastToggle">Forecast</label>
+            <label class="switch">
+              <input type="checkbox" id="forecastToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="control-group">
+            <label for="horizonSelect">Forecast Horizon</label>
+            <select id="horizonSelect">
+              <option value="14">14 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="60">60 days</option>
+              <option value="90">90 days</option>
+            </select>
+          </div>
+          <button id="refreshBtn" class="btn">Apply Filters</button>
+        </div>
+      </section>
+
+      <section class="status-row">
+        <div id="status" class="status">Loading...</div>
+        <div id="datePill" class="date-pill">-</div>
+      </section>
+
+      <section class="layout">
+        <section class="main-column">
+          <article class="panel viz-card">
+            <div class="card-head">
+              <h2 id="primaryTitle">Top Sales</h2>
+              <span class="card-note">Net Sales</span>
+            </div>
+            <div id="primaryViz" class="bar-viz"></div>
+          </article>
+
+          <article class="panel top-product-card">
+            <div class="card-head">
+              <h2>Current Top Product</h2>
+            </div>
+            <div id="currentTopProduct" class="top-product-body"></div>
+          </article>
+
+          <article class="panel" id="forecastPanel">
+            <div class="card-head">
+              <h2 id="forecastTitle">Forecast Outlook</h2>
+            </div>
+            <div id="forecastViz" class="bar-viz"></div>
+          </article>
+
+          <article class="panel">
+            <div class="card-head">
+              <h2>Top Products</h2>
+            </div>
+            <div id="topProductsTable"></div>
+          </article>
+        </section>
+
+        <aside class="side-column">
+          <article class="panel insights">
+            <div class="card-head">
+              <h2>Insights</h2>
+            </div>
+            <p id="summaryText"></p>
+            <ol id="actionsList"></ol>
+          </article>
+
+          <article class="panel chat-panel">
+            <div class="card-head">
+              <h2>Sales Copilot</h2>
+            </div>
+            <div id="chatLog" class="chat-log"></div>
+            <form id="chatForm" class="chat-form">
+              <textarea
+                id="chatInput"
+                rows="3"
+                placeholder="Ask about sales, top products, category performance, or forecast. Press Enter to send."
+              ></textarea>
+              <div class="chat-actions">
+                <button type="submit" id="chatSendBtn" class="btn">Send</button>
+                <button type="button" id="chatStopBtn" class="btn btn-stop hidden">Stop</button>
+              </div>
+            </form>
+          </article>
+        </aside>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

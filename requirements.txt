@@ -1,0 +1,3 @@
+# No required third-party dependencies for the core demo.
+# Optional:
+# - requests (if you prefer replacing urllib in llm.py)
